@@ -6,6 +6,8 @@ final class CueAppDelegate: NSObject, NSApplicationDelegate {
     private var model: CueModel?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        CueFontRegistry.registerBundledFonts()
+
         let model = CueModel()
         let controller = NotchPanelController(model: model)
         self.model = model

@@ -1,26 +1,26 @@
-# Security policy
+# 보안 정책
 
-Cue reads privacy-sensitive local data and requests Full Disk Access. Security
-reports are taken seriously.
+Cue는 개인 정보가 포함될 수 있는 로컬 데이터를 읽고 전체 디스크 접근
+권한을 사용합니다. 관련 문제는 공개 Issue 대신 아래 방식으로 알려주세요.
 
-## Reporting a vulnerability
+## 보안 문제 제보
 
-Please use GitHub's private vulnerability reporting for this repository. Do not
-open a public issue for a vulnerability that could expose local task data,
-notifications, Mattermost destinations, or macOS permissions.
+이 저장소의 GitHub 비공개 보안 제보 기능을 사용해 주세요. Codex 작업,
+알림, Mattermost 이동 주소 또는 macOS 권한이 노출될 수 있는 문제는 공개
+Issue로 올리지 않습니다.
 
-Include:
+다음 내용을 함께 적어주시면 확인하는 데 도움이 됩니다.
 
-- affected Cue version or commit
-- macOS version and hardware
-- reproduction steps
-- expected and observed impact
-- any proof of concept that does not contain another person's private data
+- 문제가 발생한 Cue 버전 또는 커밋
+- macOS 버전과 Mac 모델
+- 문제를 재현하는 방법
+- 예상한 결과와 실제 영향
+- 다른 사람의 개인 정보가 포함되지 않은 재현 자료
 
-You should receive an acknowledgement within seven days. No fixed support
-window is promised while Cue remains experimental.
+제보 후 7일 안에 확인 여부를 답변드리겠습니다. Cue가 초기 버전인 동안에는
+별도의 장기 지원 기간을 약속하지 않습니다.
 
-## Supported versions
+## 지원 범위
 
-Only the latest commit and latest published release, when one exists, are
-supported.
+현재는 저장소의 최신 커밋과, Release가 있는 경우 가장 최근 버전만
+지원합니다.

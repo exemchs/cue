@@ -54,6 +54,11 @@ cp "$BUILD_DIR/release/Cue" "$STAGED_APP/Contents/MacOS/Cue"
 cp "$PROJECT_DIR/Sources/Cue/Resources/"*.mjs \
     "$STAGED_APP/Contents/Resources/"
 
+ditto "$PROJECT_DIR/Sources/Cue/Resources/Fonts" \
+    "$STAGED_APP/Contents/Resources/Fonts"
+ditto "$PROJECT_DIR/Sources/Cue/Resources/Licenses" \
+    "$STAGED_APP/Contents/Resources/Licenses"
+
 cp "$PROJECT_DIR/Info.plist" "$STAGED_APP/Contents/Info.plist"
 plutil -replace CFBundleIdentifier \
     -string "$BUNDLE_IDENTIFIER" \

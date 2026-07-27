@@ -1,54 +1,52 @@
-# Cue privacy model
+# Cue 개인정보 처리 방식
 
-Cue is local-first software. It has no Cue account, analytics SDK, telemetry
-endpoint, provider API integration, or Cue-operated server.
+Cue는 별도 계정이나 서버 없이 현재 Mac 안에서 동작합니다. 분석 도구와
+사용량 수집 기능을 넣지 않았으며, OpenAI나 Mattermost의 API 키도
+사용하지 않습니다.
 
-## Why Full Disk Access is requested
+## 전체 디스크 접근 권한이 필요한 이유
 
-macOS protects Notification Center history and some user-owned application
-state. Cue uses Full Disk Access to read those local files after the user adds a
-source and grants permission in System Settings.
+macOS는 알림 센터 기록과 일부 앱 데이터를 보호합니다. Cue는 사용자가
+직접 소스를 추가하고 권한을 허용한 뒤, 해당 Mac에 저장된 파일만 읽습니다.
 
-Full Disk Access is a broad macOS permission. Only grant it after reviewing the
-source and installing the exact build you intend to use.
+전체 디스크 접근 권한은 범위가 넓은 macOS 권한입니다. 소스 코드를
+확인하고, 직접 빌드한 Cue에만 권한을 허용해 주세요.
 
-## Data Cue reads
+## Cue가 읽는 데이터
 
-- Codex thread metadata from the current user's `~/.codex` state database
-- User-visible Codex task events from local thread event logs
-- Delivered macOS notifications from Notification Center's local database
-- Mattermost's local server configuration to resolve the active workspace
-- Installed application names, bundle identifiers, paths, and icons for apps
-  explicitly selected by the user
+- 현재 사용자의 `~/.codex` 상태 데이터베이스에 저장된 Codex 작업 정보
+- 로컬 작업 이벤트 기록에 남은 사용자 표시용 Codex 상태
+- macOS 알림 센터에 저장된 알림
+- 현재 Mattermost 워크스페이스를 찾기 위한 로컬 서버 설정
+- 사용자가 직접 추가한 앱의 이름, 번들 식별자, 경로, 아이콘
 
-Cue does not read or store Codex agent reasoning, Mattermost cookies, provider
-access tokens, passwords, or message history outside delivered notifications.
+Cue는 Codex의 내부 추론, Mattermost 쿠키, 접근 토큰, 암호를 읽거나
+저장하지 않습니다. 알림 센터에 전달되지 않은 Mattermost 대화 기록도
+읽지 않습니다.
 
-## Data Cue writes
+## Cue가 저장하는 데이터
 
-- Source configuration, enabled state, display order, collapsed sections, and
-  acknowledgement cursors in macOS `UserDefaults`
-- For the optional Mattermost bridge:
+- 소스 목록, 켜짐 상태, 표시 순서, 접힌 목록, 확인한 위치
+- Mattermost 연결을 사용하는 경우
   `~/Library/Application Support/Cue/mattermost-destinations.jsonl`
 
-Mattermost bridge records contain only a SHA-256 notification fingerprint,
-capture time, and a `mattermost://` destination. The file is created with
-owner-only permissions. Message text, cookies, and tokens are not written to
-that file.
+Mattermost 연결 파일에는 알림을 구분하기 위한 SHA-256 값, 확인 시각,
+`mattermost://` 주소만 저장합니다. 메시지 내용, 쿠키, 토큰은 저장하지
+않으며 파일은 현재 사용자만 읽을 수 있도록 만듭니다.
 
-## Network behavior
+## 네트워크 연결
 
-Cue does not contact OpenAI, Mattermost, or any Cue service. The optional
-Mattermost bridge connects only to a debugging endpoint bound to
-`127.0.0.1:49371`. The Mattermost application itself continues to use its own
-normal network connection.
+Cue는 OpenAI, Mattermost 또는 Cue 서버에 접속하지 않습니다. Mattermost
+연결은 현재 Mac의 `127.0.0.1:49371` 안에서만 동작합니다. Mattermost 앱
+자체는 원래 사용하던 네트워크 연결을 그대로 사용합니다.
 
-## Removing local data
+## 로컬 데이터 지우기
 
-Removing a source deletes its Cue configuration and acknowledgement cursor.
-To remove all remaining Cue state, quit Cue and delete:
+소스를 제거하면 Cue에 저장된 해당 소스의 설정과 확인 위치도 함께
+지워집니다. Cue 데이터를 모두 지우려면 Cue를 종료한 뒤 다음 항목을
+삭제하면 됩니다.
 
-- Cue's preferences for its bundle identifier
+- Cue 번들 식별자에 해당하는 macOS 환경설정
 - `~/Library/Application Support/Cue`
 
-You can revoke Full Disk Access at any time in System Settings.
+전체 디스크 접근 권한은 언제든 시스템 설정에서 끌 수 있습니다.
