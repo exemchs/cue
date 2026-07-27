@@ -26,12 +26,13 @@ and unread notifications when you hover the hardware notch.
 - A Mac with a hardware notch
 - macOS 14 or later
 - Xcode Command Line Tools with Swift 6
-- Pretendard 1.3.9 or later
 - ChatGPT/Codex, Mattermost, or other source apps installed as needed
 - Optional: Homebrew Node.js for exact Mattermost destination capture
 
 Cue can run on a display without a notch for development, but its primary
-interface is designed around the built-in MacBook notch.
+interface is designed around the built-in MacBook notch. Cue bundles the
+Light, Regular, and Medium weights of Pretendard 1.3.9, so teammates do not
+need to install a system font.
 
 ## Install from source
 
@@ -39,7 +40,6 @@ There is not yet a Developer ID-notarized binary release. Each contributor or
 teammate currently builds and signs Cue locally:
 
 ```sh
-brew install --cask font-pretendard
 git clone https://github.com/exemchs/cue.git
 cd cue
 ./Scripts/setup-signing-identity.sh
@@ -52,9 +52,7 @@ open /Applications/Cue.app
 `allow-local-signing.sh` must be run in an interactive Terminal because it asks
 for the macOS login-keychain password without displaying or storing it. The
 local signing identity is created independently on each Mac and is never
-committed to the repository. Pretendard can also be installed manually from
-its [official project](https://github.com/orioncactus/pretendard) if Homebrew is
-not available.
+committed to the repository.
 
 After launching:
 
@@ -137,6 +135,10 @@ before submitting a change. Security reports should follow
 ## License
 
 Cue source code is available under the [MIT License](LICENSE).
+
+Bundled Pretendard font files are distributed under the SIL Open Font License
+1.1. The original license is included in
+`Sources/Cue/Resources/Licenses/Pretendard-OFL-1.1.txt`.
 
 ChatGPT, OpenAI, Mattermost, macOS, and other product names and installed
 application icons belong to their respective owners. Cue is not affiliated
