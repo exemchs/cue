@@ -85,6 +85,8 @@ final class CueModel: ObservableObject {
     private var hoverTask: Task<Void, Never>?
     private var monitorTask: Task<Void, Never>?
     private var refreshTask: Task<Void, Never>?
+    private var notificationRefreshTask: Task<Void, Never>?
+    private var notificationDatabaseWatcher: NotificationDatabaseWatcher?
     private let localMonitor = LocalActivityMonitor()
     private let mattermostBridge = MattermostBridgeSupervisor()
     private let locksExpandedState: Bool
@@ -319,6 +321,7 @@ final class CueModel: ObservableObject {
                 mattermostBridge.start()
             }
             startMonitoring()
+            updateNotificationDatabaseWatcher()
         }
 
     }
@@ -725,6 +728,7 @@ final class CueModel: ObservableObject {
             notificationSeenAt[notificationSources[index].id] = Date()
                 .timeIntervalSince1970
             persistNotificationConfiguration()
+            updateNotificationDatabaseWatcher()
             refreshNow()
             return
         }
@@ -751,6 +755,7 @@ final class CueModel: ObservableObject {
         }
         notificationSeenAt[configuration.id] = Date().timeIntervalSince1970
         persistNotificationConfiguration()
+        updateNotificationDatabaseWatcher()
         refreshNow()
     }
 
@@ -777,6 +782,7 @@ final class CueModel: ObservableObject {
         }
 
         persistBuiltInSourceConfiguration()
+        updateNotificationDatabaseWatcher()
         refreshNow()
     }
 
@@ -802,6 +808,7 @@ final class CueModel: ObservableObject {
         persistBuiltInSourceConfiguration()
         persistPlatformOrder()
         persistCollapsedPlatformIDs()
+        updateNotificationDatabaseWatcher()
     }
 
     func toggleNotificationSource(_ sourceID: String) {
@@ -816,6 +823,7 @@ final class CueModel: ObservableObject {
         notificationSeenAt[sourceID] = Date().timeIntervalSince1970
         notificationPreviews.removeAll { $0.sourceID == sourceID }
         persistNotificationConfiguration()
+        updateNotificationDatabaseWatcher()
         refreshNow()
     }
 
@@ -830,6 +838,7 @@ final class CueModel: ObservableObject {
         persistNotificationConfiguration()
         persistPlatformOrder()
         persistCollapsedPlatformIDs()
+        updateNotificationDatabaseWatcher()
     }
 
     func showWorkingDemo() {
@@ -860,6 +869,9 @@ final class CueModel: ObservableObject {
         hoverTask?.cancel()
         monitorTask?.cancel()
         refreshTask?.cancel()
+        notificationRefreshTask?.cancel()
+        notificationDatabaseWatcher?.stop()
+        notificationDatabaseWatcher = nil
         mattermostBridge.stop()
     }
 
@@ -875,6 +887,45 @@ final class CueModel: ObservableObject {
                     return
                 }
             }
+        }
+    }
+
+    private var needsNotificationDatabaseWatcher: Bool {
+        isMattermostSourceEnabled
+            || notificationSources.contains(where: \.isEnabled)
+    }
+
+    private func updateNotificationDatabaseWatcher() {
+        guard !usesDemoData else { return }
+
+        guard needsNotificationDatabaseWatcher else {
+            notificationRefreshTask?.cancel()
+            notificationRefreshTask = nil
+            notificationDatabaseWatcher?.stop()
+            notificationDatabaseWatcher = nil
+            return
+        }
+
+        guard notificationDatabaseWatcher == nil else { return }
+        let watcher = NotificationDatabaseWatcher { [weak self] in
+            Task { @MainActor [weak self] in
+                self?.scheduleNotificationDatabaseRefresh()
+            }
+        }
+        notificationDatabaseWatcher = watcher
+        watcher.start()
+    }
+
+    private func scheduleNotificationDatabaseRefresh() {
+        guard !usesDemoData, needsNotificationDatabaseWatcher else { return }
+        notificationRefreshTask?.cancel()
+        notificationRefreshTask = Task { @MainActor [weak self] in
+            do {
+                try await Task.sleep(for: .milliseconds(20))
+            } catch {
+                return
+            }
+            await self?.refreshLocalState()
         }
     }
 
@@ -1073,6 +1124,7 @@ final class CueModel: ObservableObject {
         }
 
         persistBuiltInSourceConfiguration()
+        updateNotificationDatabaseWatcher()
         refreshNow()
     }
 

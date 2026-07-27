@@ -85,6 +85,7 @@ Cue를 실행한 뒤 받은 알림은 원래 대화 주소를 확인할 수 있�
 소스 관리에서 **앱 추가**를 누르고 설치된 앱을 선택하면 됩니다. Cue는
 macOS 알림 센터에 저장된 알림 제목과 내용을 보여줍니다. 앱의 공식 API는
 사용하지 않기 때문에, 앱 안에서 진행 중인 작업 상태까지 알 수는 없습니다.
+알림 센터의 변경을 로컬에서 감지해 새 알림을 바로 반영합니다.
 
 ## 설치
 
@@ -168,6 +169,7 @@ swift run Cue --preview-regular-app --preview-many-platforms \
 
 - `CueModel`: 소스 설정, 상태 정리, 로컬 저장
 - `LocalActivityMonitor`: Codex와 macOS 알림 센터 읽기
+- `NotificationDatabaseWatcher`: 새 macOS 알림을 감지해 목록 갱신
 - `MattermostBridgeSupervisor`: Mattermost의 원래 대화로 이동하기 위한 로컬 연결
 - `CueNotchView`: 노치, 활동 목록, 소스 관리, 순서 변경
 - `NotchPanelController`: 노치 위치와 멀티 디스플레이 동작
