@@ -48,8 +48,14 @@ swift build -c release
 
 STAGING_DIR="$(mktemp -d "$DIST_DIR/.cue-package.XXXXXX")"
 STAGED_APP="$STAGING_DIR/Cue.app"
-mkdir -p "$STAGED_APP/Contents/MacOS" "$STAGED_APP/Contents/Resources"
+mkdir -p \
+    "$STAGED_APP/Contents/MacOS" \
+    "$STAGED_APP/Contents/Resources" \
+    "$STAGED_APP/Contents/Frameworks"
 cp "$BUILD_DIR/release/Cue" "$STAGED_APP/Contents/MacOS/Cue"
+
+ditto "$BUILD_DIR/release/Sparkle.framework" \
+    "$STAGED_APP/Contents/Frameworks/Sparkle.framework"
 
 cp "$PROJECT_DIR/Sources/Cue/Resources/"*.mjs \
     "$STAGED_APP/Contents/Resources/"
@@ -58,6 +64,8 @@ ditto "$PROJECT_DIR/Sources/Cue/Resources/Fonts" \
     "$STAGED_APP/Contents/Resources/Fonts"
 ditto "$PROJECT_DIR/Sources/Cue/Resources/Licenses" \
     "$STAGED_APP/Contents/Resources/Licenses"
+cp "$BUILD_DIR/checkouts/Sparkle/LICENSE" \
+    "$STAGED_APP/Contents/Resources/Licenses/Sparkle-LICENSE"
 
 cp "$PROJECT_DIR/Info.plist" "$STAGED_APP/Contents/Info.plist"
 plutil -replace CFBundleIdentifier \

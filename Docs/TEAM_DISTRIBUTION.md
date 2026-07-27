@@ -1,25 +1,15 @@
 # 팀원에게 Cue 공유하기
 
-Cue는 GitHub 저장소를 공유하고, 각자의 Mac에서 직접 빌드해 설치합니다.
-
-한 Mac에서 로컬 서명한 `Cue.app`을 그대로 다른 사람에게 보내면 macOS가
-다른 앱으로 인식하거나 권한을 다시 요청할 수 있습니다. 완성된 앱 파일보다
-저장소 주소와 설치 명령을 전달하는 편이 안정적입니다.
+Cue는 GitHub Release에 올린 동일한 앱을 팀원이 받아 사용합니다. 이후
+버전도 같은 서명으로 배포하기 때문에 전체 디스크 접근 권한을 매번 다시
+허용하지 않아도 됩니다.
 
 ## 처음 설치할 때
 
-```sh
-git clone https://github.com/exemchs/cue.git
-cd cue
-./Scripts/setup-signing-identity.sh
-./Scripts/allow-local-signing.sh
-./Scripts/build-app.sh
-ditto dist/Cue.app /Applications/Cue.app
-open /Applications/Cue.app
-```
-
-`allow-local-signing.sh`는 로그인 키체인 암호를 직접 입력받기 때문에
-Terminal에서 실행해야 합니다. 입력한 암호는 저장하지 않습니다.
+1. [최신 릴리스](https://github.com/exemchs/cue/releases/latest)에서
+   `Cue-버전-macos.zip`을 받습니다.
+2. 압축을 풀고 `Cue.app`을 `/Applications`로 옮깁니다.
+3. 처음 한 번은 `Cue.app`을 Control-클릭하고 **열기**를 선택합니다.
 
 앱을 실행한 뒤에는 다음 항목만 설정합니다.
 
@@ -33,19 +23,16 @@ Terminal에서 실행해야 합니다. 입력한 암호는 저장하지 않습�
 Mail 같은 소스를 추가할 때 앱마다 별도 권한을 허용할 필요는 없습니다.
 아이콘도 설치된 앱에서 자동으로 가져옵니다.
 
-## 업데이트할 때
+## 자동 업데이트
 
-기존 저장소에서 최신 코드를 받은 뒤 같은 명령으로 다시 빌드합니다.
+Cue는 6시간마다 GitHub에서 새 버전을 확인합니다. 업데이트 파일은 EdDSA
+서명을 통과한 경우에만 사용하고, Cue를 다음에 종료하거나 다시 실행할 때
+자동으로 설치합니다. Cue를 하루 이상 계속 켜두면 설치 준비가 끝났다는
+안내가 나타날 수 있습니다.
 
-```sh
-git pull
-./Scripts/build-app.sh
-ditto dist/Cue.app /Applications/Cue.app
-open /Applications/Cue.app
-```
-
-권한 요청이 반복되지 않도록 처음 만든 로컬 서명 인증서와
-`/Applications/Cue.app` 경로를 계속 사용합니다.
+0.8.6 이하에는 업데이터가 없으므로 최신 버전을 한 번 직접 설치해야 합니다.
+기존에 각자 빌드한 Cue를 사용했다면 공유 빌드로 바뀌는 첫 설치에서만 전체
+디스크 접근 권한을 다시 켜야 할 수 있습니다.
 
 ## 회사에서 관리하는 Mac
 

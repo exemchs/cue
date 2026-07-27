@@ -1,0 +1,16 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Cue</title>
+        <item>
+            <title>0.8.7</title>
+            <pubDate>Mon, 27 Jul 2026 17:20:20 +0900</pubDate>
+            <link>https://github.com/exemchs/cue</link>
+            <sparkle:version>43</sparkle:version>
+            <sparkle:shortVersionString>0.8.7</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/exemchs/cue/releases/download/v0.8.7/Cue-0.8.7-macos.zip" length="4849171" type="application/octet-stream" sparkle:edSignature="Bttcaeo/g2oOLzORSzBv553k8mRFziF4aapJ60eSz8Qq2qm8/redaQO6unRas6ea4VWNwQTf510wAUodviL0DQ=="/>
+        </item>
+    </channel>
+</rss>
