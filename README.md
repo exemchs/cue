@@ -7,11 +7,7 @@
 Codex 작업 상태와 Mattermost를 비롯한 macOS 앱 알림을<br>
 하나의 미니멀한 로컬 인터페이스에서 확인하세요.
 
-<img
-  src="Docs/Images/cue-activity.png"
-  width="452"
-  alt="Codex 작업과 Mattermost, 카카오톡 알림을 보여주는 Cue 활동 화면"
->
+<img src="Docs/Images/cue-activity.png" width="452" alt="Codex 작업과 Mattermost, 카카오톡 알림을 보여주는 Cue 활동 화면">
 
 </div>
 
@@ -41,11 +37,7 @@ Codex 작업 상태와 Mattermost를 비롯한 macOS 앱 알림을<br>
 있습니다.
 
 <p align="center">
-  <img
-    src="Docs/Images/cue-sources.png"
-    width="452"
-    alt="앱 추가와 소스별 켜기 및 끄기를 제공하는 Cue 소스 관리 화면"
-  >
+  <img src="Docs/Images/cue-sources.png" width="452" alt="앱 추가와 소스별 켜기 및 끄기를 제공하는 Cue 소스 관리 화면">
 </p>
 
 두 스크린샷은 실제 앱의 데모 모드로 촬영했으며 개인 대화나 업무 데이터는
