@@ -1,42 +1,42 @@
-# Contributing to Cue
+# Cue에 기여하기
 
-Thank you for helping improve Cue.
+Cue를 함께 개선해주셔서 감사합니다.
 
-## Before opening a pull request
+## Pull Request를 보내기 전에
 
-1. Open an issue for substantial behavior or architecture changes.
-2. Keep all adapters local-first. Do not add provider credentials, telemetry,
-   remote analytics, or a Cue backend without prior discussion.
-3. Preserve user choice: sources must be explicitly added and removable.
-4. Never bypass macOS privacy controls or automate consent in System Settings.
-5. Do not commit local databases, event logs, notifications, screenshots with
-   private content, certificates, or build artifacts.
+1. 동작 방식이나 구조가 크게 바뀌는 작업은 먼저 Issue로 이야기해 주세요.
+2. 모든 연결은 현재 Mac 안에서 동작해야 합니다. 논의 없이 API 키, 사용량
+   수집, 원격 분석 도구, Cue 서버를 추가하지 않습니다.
+3. 사용자가 소스를 직접 추가하고, 끄거나 제거할 수 있어야 합니다.
+4. macOS 개인정보 보호 절차를 우회하거나 시스템 설정의 권한 동의를
+   자동화하지 않습니다.
+5. 로컬 데이터베이스, 이벤트 기록, 실제 알림, 개인 정보가 담긴 스크린샷,
+   인증서, 빌드 결과물은 커밋하지 않습니다.
 
-## Build and validate
+## 빌드와 확인
 
 ```sh
 swift build
 ./Scripts/build-app.sh
 ```
 
-For UI changes, verify a regular preview and the hardware-notch presentation:
+화면을 수정했다면 일반 프리뷰와 노치가 있는 화면을 함께 확인합니다.
 
 ```sh
 swift run Cue --preview-regular-app --preview-many-platforms \
   --preview-session-overflow --preview-short-content
 ```
 
-Check compact and overflow layouts, hover exit, source toggles, deletion
-confirmation, drag ordering, Reduce Motion, and multi-display placement when
-the change touches those surfaces.
+목록이 적을 때와 많을 때, 마우스가 벗어났을 때, 소스 켜기와 끄기, 삭제
+확인, 드래그 순서 변경, 동작 줄이기, 여러 디스플레이에서의 위치를
+확인해 주세요.
 
-## Pull requests
+## Pull Request
 
-- Keep the change focused.
-- Explain the user impact and local-data implications.
-- Include the checks you ran.
-- Use generic demo names and messages.
-- Do not attach screenshots containing real work or personal notifications.
+- 한 PR에는 하나의 목적만 담습니다.
+- 사용자가 체감하는 변화와 로컬 데이터 처리에 미치는 영향을 설명합니다.
+- 직접 실행한 확인 항목을 남깁니다.
+- 데모 이름과 메시지는 실제 사람이나 업무와 관계없는 내용으로 작성합니다.
+- 실제 작업이나 개인 알림이 담긴 스크린샷은 첨부하지 않습니다.
 
-By contributing, you agree that your contribution is licensed under the MIT
-License.
+기여한 코드는 Cue의 MIT License에 따라 배포됩니다.
