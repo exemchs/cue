@@ -36,9 +36,15 @@ Mattermost 연결 파일에는 알림을 구분하기 위한 SHA-256 값, 확인
 
 ## 네트워크 연결
 
-Cue는 OpenAI, Mattermost 또는 Cue 서버에 접속하지 않습니다. Mattermost
-연결은 현재 Mac의 `127.0.0.1:49371` 안에서만 동작합니다. Mattermost 앱
-자체는 원래 사용하던 네트워크 연결을 그대로 사용합니다.
+Cue는 OpenAI, Mattermost 또는 별도 Cue 서버에 작업과 알림 데이터를
+보내지 않습니다. Mattermost 연결은 현재 Mac의 `127.0.0.1:49371`
+안에서만 동작합니다. Mattermost 앱 자체는 원래 사용하던 네트워크 연결을
+그대로 사용합니다.
+
+자동 업데이트를 확인하고 받을 때만 `raw.githubusercontent.com`과
+`github.com`에 연결합니다. 이 요청에는 Cue 버전과 macOS가 일반적인
+네트워크 요청에 포함하는 정보만 전달되며, 작업 제목, 메시지, 소스 설정은
+포함하지 않습니다. 내려받은 앱은 EdDSA 서명을 확인한 뒤 설치합니다.
 
 ## 로컬 데이터 지우기
 

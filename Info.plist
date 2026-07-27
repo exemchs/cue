@@ -15,14 +15,32 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-	<string>0.8.6</string>
+	<string>0.8.7</string>
     <key>CFBundleVersion</key>
-	<string>42</string>
+	<string>43</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSUIElement</key>
     <true/>
     <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>SUAllowsAutomaticUpdates</key>
+    <true/>
+    <key>SUAutomaticallyUpdate</key>
+    <true/>
+    <key>SUEnableAutomaticChecks</key>
+    <true/>
+    <key>SUFeedURL</key>
+    <string>https://raw.githubusercontent.com/exemchs/cue/main/appcast.xml</string>
+    <key>SUPublicEDKey</key>
+    <string>/HhZoRAFWV8E0I80JwexpiZBvqE31OeMGCXwM4BHNmw=</string>
+    <key>SUScheduledCheckInterval</key>
+    <integer>21600</integer>
+    <key>SUScheduledImpatientCheckInterval</key>
+    <integer>86400</integer>
+    <key>SUShowReleaseNotes</key>
+    <false/>
+    <key>SUVerifyUpdateBeforeExtraction</key>
     <true/>
 </dict>
 </plist>
