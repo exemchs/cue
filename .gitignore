@@ -1,0 +1,20 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+QA/
+design-qa/
+design-qa.md
+*.xcuserstate
+*.mobileprovision
+*.p12
+*.cer
+*.key
+*.pem
+.env
+.env.*
+
+# Local fallback captures are not distributed. Cue resolves installed app
+# icons at runtime and uses neutral SF Symbols when an app is unavailable.
+Sources/Cue/Resources/chatgpt-source.png
+Sources/Cue/Resources/mattermost-source.png
