@@ -87,9 +87,9 @@ macOS 알림 센터에 저장된 Mattermost 알림을 대화별로 묶어 보여
 
 ## 설치
 
-Apple Developer Program 유료 계정 없이 사용하는 방법입니다. 각 Mac에서
-한 번 로컬 빌드와 서명을 진행합니다. Pretendard Light, Regular, Medium은
-Cue에 포함되어 있어 따로 설치하지 않아도 됩니다.
+현재는 각자의 Mac에서 직접 빌드해 설치합니다. 유료 Apple Developer 계정은
+필요하지 않습니다. Pretendard Light, Regular, Medium은 Cue에 포함되어 있어
+따로 설치하지 않아도 됩니다.
 
 ### 필요한 환경
 
